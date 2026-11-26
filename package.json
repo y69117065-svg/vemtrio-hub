@@ -1,0 +1,35 @@
+{
+  "name": "vemtrio-hub",
+  "productName": "VEMTRIO Hub",
+  "version": "1.0.0",
+  "description": "VEMTRIO Hub — VEMTRIO oyunları ve topluluk oyunları için masaüstü oyun kütüphanesi",
+  "author": "VEMTRIO",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "45.1.0",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "app.vemtrio.hub",
+    "productName": "VEMTRIO Hub",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "offline.html", "build/icon.png"],
+    "win": { "icon": "build/icon.png", "target": ["nsis", "portable"] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "VEMTRIO Hub",
+      "artifactName": "VEMTRIO-Hub-Setup.${ext}"
+    },
+    "portable": { "artifactName": "VEMTRIO-Hub-Portable.${ext}" }
+  },
+  "repository": { "type": "git", "url": "https://github.com/y69117065-svg/vemtrio-hub.git" },
+  "homepage": "https://vemtriotr.vercel.app/hub"
+}
